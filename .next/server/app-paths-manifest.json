@@ -1,0 +1,7 @@
+{
+  "/page": "app/page.js",
+  "/library/artikel/page": "app/library/artikel/page.js",
+  "/library/maps/page": "app/library/maps/page.js",
+  "/member-access/page": "app/member-access/page.js",
+  "/library/anggota/page": "app/library/anggota/page.js"
+}
