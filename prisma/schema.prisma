@@ -1,16 +1,142 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
 
-enum Role { MEMBER ADMIN }
-model User { id String @id @default(cuid()) email String @unique username String @unique passwordHash String role Role @default(MEMBER) name String avatarUrl String? divisionId String? division Division? status String @default("active") createdAt DateTime @default(now()) messages Message[] groups GroupMember[] notifications Notification[] }
-model Organization { id String @id @default(cuid()) name String slug String @unique description String? activities Activity[] documentation Documentation[] news News[] visionMission VisionMission[] }
-model Division { id String @id @default(cuid()) name String users User[] }
-model Group { id String @id @default(cuid()) name String description String? members GroupMember[] messages Message[] }
-model GroupMember { id String @id @default(cuid()) userId String groupId String user User @relation(fields:[userId],references:[id],onDelete:Cascade) group Group @relation(fields:[groupId],references:[id],onDelete:Cascade) joinedAt DateTime @default(now()) @@unique([userId,groupId]) }
-model Message { id String @id @default(cuid()) body String authorId String groupId String replyToId String? createdAt DateTime @default(now()) editedAt DateTime? author User @relation(fields:[authorId],references:[id]) group Group @relation(fields:[groupId],references:[id],onDelete:Cascade) replyTo Message? @relation("MessageReply",fields:[replyToId],references:[id]) replies Message[] @relation("MessageReply") }
-model Activity { id String @id @default(cuid()) title String date DateTime location String? description String? imageUrl String? organizationId String organization Organization @relation(fields:[organizationId],references:[id]) }
-model Documentation { id String @id @default(cuid()) title String category String? year Int? imageUrl String? organizationId String organization Organization @relation(fields:[organizationId],references:[id]) }
-model News { id String @id @default(cuid()) title String slug String @unique excerpt String? body String author String imageUrl String? publishedAt DateTime @default(now()) organizationId String organization Organization @relation(fields:[organizationId],references:[id]) }
-model VisionMission { id String @id @default(cuid()) vision String mission String values String[] organizationId String organization Organization @relation(fields:[organizationId],references:[id]) }
-model OrganizationStructure { id String @id @default(cuid()) name String title String bio String? photoUrl String? order Int @default(0) }
-model Notification { id String @id @default(cuid()) userId String title String body String read Boolean @default(false) createdAt DateTime @default(now()) user User @relation(fields:[userId],references:[id],onDelete:Cascade) }
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  username      String         @unique
+  passwordHash  String
+  role          Role           @default(MEMBER)
+  name          String
+  avatarUrl     String?
+  divisionId    String?
+  division      Division?      @relation(fields: [divisionId], references: [id])
+  status        String         @default("active")
+  createdAt     DateTime       @default(now())
+  messages      Message[]
+  groups        GroupMember[]
+  notifications Notification[]
+}
+
+model Organization {
+  id            String          @id @default(cuid())
+  name          String
+  slug          String          @unique
+  description   String?
+  activities    Activity[]
+  documentation Documentation[]
+  news          News[]
+  visionMission VisionMission[]
+}
+
+model Division {
+  id    String @id @default(cuid())
+  name  String
+  users User[]
+}
+
+model Group {
+  id          String        @id @default(cuid())
+  name        String
+  description String?
+  members     GroupMember[]
+  messages    Message[]
+}
+
+model GroupMember {
+  id       String   @id @default(cuid())
+  userId   String
+  groupId  String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group    Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  joinedAt DateTime @default(now())
+
+  @@unique([userId, groupId])
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  body      String
+  authorId  String
+  groupId   String
+  replyToId String?
+  createdAt DateTime  @default(now())
+  editedAt  DateTime?
+  author    User      @relation(fields: [authorId], references: [id])
+  group     Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  replyTo   Message?  @relation("MessageReply", fields: [replyToId], references: [id])
+  replies   Message[] @relation("MessageReply")
+}
+
+model Activity {
+  id             String       @id @default(cuid())
+  title          String
+  date           DateTime
+  location       String?
+  description    String?
+  imageUrl       String?
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model Documentation {
+  id             String       @id @default(cuid())
+  title          String
+  category       String?
+  year           Int?
+  imageUrl       String?
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model News {
+  id             String       @id @default(cuid())
+  title          String
+  slug           String       @unique
+  excerpt        String?
+  body           String
+  author         String
+  imageUrl       String?
+  publishedAt    DateTime     @default(now())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model VisionMission {
+  id             String       @id @default(cuid())
+  vision         String
+  mission        String
+  values         String[]
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model OrganizationStructure {
+  id       String  @id @default(cuid())
+  name     String
+  title    String
+  bio      String?
+  photoUrl String?
+  order    Int     @default(0)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
