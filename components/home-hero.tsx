@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const slides = [
   { image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=85', kicker: 'Membangun masa depan bersama', title: "Kami hadir untuk memperkuat\nSirkel.", body: 'Menjembatani ide, talenta, dan kolaborasi untuk menciptakan perubahan yang berdampak.', href: '#visi-misi', cta: 'Lihat visi & misi' },
-  { image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2200&q=85', kicker: 'Kolaborasi yang berarti', title: 'Ide besar dimulai\ndari satu percakapan.', body: 'Kami mempertemukan orang-orang yang peduli untuk mengerjakan hal-hal yang penting.', href: '#tentang', cta: 'Tentang kami' },
+  { image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2200&q=85', kicker: 'Kolaborasi yang berarti', title: 'Ide besar dimulai\ndari satu percakapan.\nHIHU', body: 'Kami mempertemukan orang-orang yang peduli untuk mengerjakan hal-hal yang penting.', href: '#tentang', cta: 'Tentang kami' },
   { image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=85', kicker: 'Ruang untuk bertumbuh', title: 'Menyiapkan pemimpin\nuntuk hari esok.', body: 'Program, pengetahuan, dan komunitas untuk mereka yang ingin bergerak lebih jauh.', href: '#program', cta: 'Jelajahi program' },
 ];
 
